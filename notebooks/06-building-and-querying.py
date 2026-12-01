@@ -555,14 +555,14 @@ def _(ask):
     return
 
 
-app._unparsable_cell(
-    r"""
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     Going Further
     Q: What is the average population of towns in each county in MA?
-    A: I used group by to calculate the average town population for each county. Then I used polars to group the same data and calculate the county's average population. Both resulted in the same result. 
-    """,
-    name="_"
-)
+    A: I used group by to calculate the average town population for each county. Then I used polars to group the same data and calculate the county's average population. Both resulted in the same result.
+    """)
+    return
 
 
 @app.cell
@@ -575,7 +575,6 @@ def _(ask):
     GROUP BY county
     ORDER BY average_population DESC;
     """)
-
     return
 
 
@@ -584,7 +583,6 @@ def _(pl, town_rows):
     town_rows.group_by("county").agg(
         pl.col("population").mean().round(0).alias("average_population")
     ).sort("average_population", descending=True)
-
     return
 
 
